@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VAG ODIS — Service & Engineering</title>
+  <meta name="description" content="Профессиональный шаблон лендинга VAG ODIS для ODIS Service и ODIS Engineering." />
+  <style>
+    :root{
+      --bg:#070b14;
+      --bg2:#0b1222;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --muted2: rgba(255,255,255,.55);
+      --line: rgba(255,255,255,.10);
+      --brand:#2f6bff;
+      --brand2:#00d1ff;
+      --shadow: 0 18px 40px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 22px;
+      --max: 1180px;
+      --ok: rgba(34,197,94,.16);
+      --warn: rgba(245,158,11,.16);
+      --bad: rgba(239,68,68,.16);
+      --info: rgba(59,130,246,.16);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 18% 10%, rgba(47,107,255,.22), transparent 60%),
+        radial-gradient(900px 600px at 85% 18%, rgba(0,209,255,.16), transparent 55%),
+        radial-gradient(700px 500px at 60% 85%, rgba(120,69,255,.16), transparent 55%),
+        linear-gradient(180deg, var(--bg) 0%, #050912 80%);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .wrap{ width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+    /* topbar */
+    .topbar{
+      position: sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(7,11,20,.85), rgba(7,11,20,.55));
+      border-bottom:1px solid var(--line);
+    }
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+      gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; min-width: 220px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:10px;
+      background: linear-gradient(135deg, rgba(47,107,255,.95), rgba(0,209,255,.85));
+      box-shadow: 0 10px 22px rgba(47,107,255,.25);
+      display:grid; place-items:center;
+      font-weight:700;
+    }
+    .brand-txt{ display:flex; flex-direction:column; line-height:1.05; }
+    .brand-txt .name{ font-size:14px; letter-spacing:.3px; }
+    .brand-txt .sub{ font-size:11px; color: var(--muted2); margin-top:2px; }
+
+    .nav{
+      display:flex; align-items:center; gap:18px;
+      color: var(--muted);
+      font-size:13px;
+      white-space:nowrap;
+    }
+    .nav a{ padding:8px 10px; border-radius:10px; }
+    .nav a:hover{ background: rgba(255,255,255,.06); color: var(--text); }
+
+    .right{
+      display:flex; align-items:center; gap:10px; justify-content:flex-end;
+      min-width: 280px;
+    }
+    .lang{
+      display:flex; gap:6px; align-items:center;
+      padding:6px;
+      background: rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      border-radius: 12px;
+    }
+    .pill{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius: 10px;
+      color: var(--muted);
+      border:1px solid transparent;
+      cursor:pointer;
+      user-select:none;
+    }
+    .pill.active{
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      border-color: rgba(255,255,255,.10);
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-size:13px;
+      cursor:pointer;
+    }
+    .btn:hover{ background: rgba(255,255,255,.09); }
+    .btn.primary{
+      border-color: rgba(47,107,255,.35);
+      background: linear-gradient(135deg, rgba(47,107,255,.95), rgba(47,107,255,.55));
+      box-shadow: 0 14px 28px rgba(47,107,255,.22);
+    }
+    .btn.primary:hover{
+      filter: brightness(1.06);
+    }
+
+    /* hero */
+    .hero{
+      padding: 44px 0 26px;
+      position: relative;
+    }
+    .grid-hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
+      border:1px solid var(--line);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+    }
+    .hero-left{ padding: 26px 26px 22px; position:relative; overflow:hidden; }
+    .hero-left:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(450px 320px at 30% 0%, rgba(47,107,255,.22), transparent 60%),
+        radial-gradient(420px 300px at 70% 10%, rgba(0,209,255,.16), transparent 60%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .hero-left > *{ position:relative; z-index:1; }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      font-size:12px;
+      width: fit-content;
+    }
+    .h1{
+      margin: 14px 0 8px;
+      font-size: 46px;
+      line-height: 1.05;
+      letter-spacing: -0.8px;
+    }
+    .h1 .accent{
+      background: linear-gradient(135deg, #cfe1ff 0%, #6ea4ff 25%, #2f6bff 60%, #00d1ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .subline{
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 62ch;
+    }
+
+    .mini-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0 18px;
+    }
+    .mini{
+      padding: 12px 12px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 14px;
+    }
+    .mini .t{ font-size:12px; color: var(--muted2); }
+    .mini .v{ margin-top:6px; font-size:13px; color: var(--text); }
+
+    .cta-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .stats{
+      display:flex; gap:14px; flex-wrap:wrap;
+      margin-top: 16px; padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .stat{
+      display:flex; gap:8px; align-items:baseline;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      padding: 8px 10px;
+      border-radius: 12px;
+    }
+    .stat .num{ color: var(--text); font-size: 13px; }
+
+    .hero-right{ padding: 18px; }
+    .card-title{
+      font-size: 13px;
+      color: var(--muted2);
+      margin: 2px 0 10px;
+    }
+    .big-card{
+      padding: 16px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(6,10,18,.55);
+      box-shadow: 0 16px 36px rgba(0,0,0,.35);
+    }
+    .big-card h3{
+      margin: 0 0 10px;
+      font-size: 15px;
+      letter-spacing: .2px;
+    }
+    .feature-list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin: 10px 0 14px;
+    }
+    .feat{
+      padding: 12px 12px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: 14px;
+    }
+    .feat .k{ font-size: 13px; margin:0 0 4px; }
+    .feat .d{ font-size: 12px; color: var(--muted); margin:0; line-height:1.45; }
+
+    .brands{
+      display:flex; gap:10px; flex-wrap:wrap;
+      padding-top: 12px;
+      border-top:1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .badge-car{
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    /* sections */
+    section{ padding: 24px 0; }
+    .sec-head{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
+      margin-bottom: 14px;
+    }
+    .sec-head h2{
+      margin:0;
+      font-size: 22px;
+      letter-spacing:-.2px;
+    }
+    .sec-head p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 60ch;
+    }
+
+    .grid-2{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+    .grid-3{ display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
+    .grid-4{ display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; }
+
+    .box{
+      padding: 16px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .box h3{ margin:0 0 8px; font-size: 16px; }
+    .box .muted{ margin:0 0 10px; color: var(--muted); font-size: 13px; }
+    .ul{ margin:0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .hardware .box{ text-align:center; padding: 18px 14px; }
+    .hw-ico{
+      width:38px; height:38px; border-radius: 14px;
+      margin: 0 auto 10px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      display:grid; place-items:center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .hw-note{ margin-top: 10px; font-size: 12px; color: var(--muted2); }
+
+    .spec .box{
+      background: rgba(255,255,255,.04);
+    }
+
+    .alert{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      padding: 14px 16px;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+    .alert .ico{
+      width:34px; height:34px; border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      display:grid; place-items:center;
+      font-size: 12px;
+      color: var(--muted);
+      flex:0 0 auto;
+    }
+    .alert h3{ margin:0 0 6px; font-size: 14px; }
+    .alert p{ margin:0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+    .alert.ok{ background: var(--ok); }
+    .alert.warn{ background: var(--warn); }
+    .alert.bad{ background: var(--bad); }
+    .alert.info{ background: var(--info); }
+
+    /* issues */
+    .issue{
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .issue .top{
+      display:flex; justify-content:space-between; gap:10px; align-items:center;
+      margin-bottom: 10px;
+    }
+    .issue h3{ margin:0; font-size: 15px; }
+    .chip{
+      font-size: 11px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      background: rgba(255,255,255,.05);
+      white-space:nowrap;
+    }
+
+    /* faq accordion */
+    .faq{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .q{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      overflow:hidden;
+    }
+    .q button{
+      width:100%;
+      padding: 14px 16px;
+      background: transparent;
+      border:0;
+      color: var(--text);
+      text-align:left;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      cursor:pointer;
+      font-size: 14px;
+    }
+    .q button:hover{ background: rgba(255,255,255,.04); }
+    .q .a{
+      padding: 0 16px 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      display:none;
+    }
+    .q.open .a{ display:block; }
+    .chev{
+      width:28px; height:28px;
+      border-radius: 10px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      display:grid; place-items:center;
+      color: var(--muted);
+      flex:0 0 auto;
+    }
+
+    /* CTA footer */
+    .cta{
+      padding: 22px;
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(520px 240px at 15% 10%, rgba(47,107,255,.26), transparent 60%),
+        radial-gradient(520px 240px at 80% 30%, rgba(0,209,255,.18), transparent 60%),
+        rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .cta h2{ margin:0; font-size: 20px; }
+    .cta p{ margin:6px 0 0; color: var(--muted); font-size: 13px; max-width: 62ch; }
+
+    footer{
+      padding: 28px 0 40px;
+      color: var(--muted2);
+      font-size: 12px;
+    }
+    .foot{
+      display:grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 14px;
+      padding-top: 18px;
+      border-top:1px solid rgba(255,255,255,.10);
+    }
+    .foot h4{ margin:0 0 10px; font-size: 13px; color: var(--text); }
+    .foot a{ display:block; padding:6px 0; color: var(--muted); }
+    .foot a:hover{ color: var(--text); }
+
+    /* responsive */
+    @media (max-width: 980px){
+      .grid-hero{ grid-template-columns: 1fr; }
+      .right{ min-width: unset; }
+      .grid-4{ grid-template-columns: 1fr 1fr; }
+      .grid-3{ grid-template-columns: 1fr; }
+      .grid-2{ grid-template-columns: 1fr; }
+      .h1{ font-size: 38px; }
+      .nav{ display:none; }
+      .foot{ grid-template-columns: 1fr; }
+      .brand{ min-width: unset; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <div class="logo">V</div>
+        <div class="brand-txt">
+          <div class="name">VAG ODIS</div>
+          <div class="sub">Service & Engineering</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#features">Возможности</a>
+        <a href="#specs">Технические требования</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a class="btn primary" href="#cta">Получить ПО</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="top">
+      <div class="grid-hero">
+        <div class="panel hero-left">
+          <div class="badge">Профессиональное диагностическое ПО VAG</div>
+          <div class="h1">Полный комплект <span class="accent">VAG ODIS</span><br/>Service & Engineering</div>
+          <p class="subline">
+            Дилерская диагностика, кодирование, адаптации и расширенные сценарии программирования для автомобилей группы Volkswagen.
+            Замените эту строку вашим точным позиционированием.
+          </p>
+
+          <div class="mini-grid">
+            <div class="mini">
+              <div class="t">Комплект ПО</div>
+              <div class="v">ODIS Service + ODIS Engineering</div>
+            </div>
+            <div class="mini">
+              <div class="t">Покрытие авто</div>
+              <div class="v">VW, Audi, Skoda, SEAT</div>
+            </div>
+            <div class="mini">
+              <div class="t">Типовые задачи</div>
+              <div class="v">Диагностика, кодирование, программирование</div>
+            </div>
+            <div class="mini">
+              <div class="t">Формат</div>
+              <div class="v">Замените на ваш формат</div>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn primary" href="#cta">Получить полный доступ</a>
+            <a class="btn" href="#hardware">Посмотреть требования к интерфейсу</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><span class="num">15 000+</span><span>активных пользователей</span></div>
+            <div class="stat"><span class="num">1990–сегодня</span><span>годы выпуска</span></div>
+          </div>
+        </div>
+
+        <div class="panel hero-right">
+          <div class="card-title">Что вы получаете с VAG ODIS</div>
+
+          <div class="big-card">
+            <h3>Основные модули</h3>
+
+            <div class="feature-list">
+              <div class="feat">
+                <p class="k">Полный доступ к диагностике</p>
+                <p class="d">Полное сканирование систем, Live Data, управляемые процедуры и память ошибок ЭБУ с поддержкой Freeze Frame.</p>
+              </div>
+              <div class="feat">
+                <p class="k">Программирование и кодирование ЭБУ</p>
+                <p class="d">Кодирование при замене блоков, параметризация, адаптации и расширенные сценарии для поддерживаемых автомобилей.</p>
+              </div>
+              <div class="feat">
+                <p class="k">Расширенные функции</p>
+                <p class="d">Сброс сервисов, процедуры component protection (где применимо), управляемые функции и документация.</p>
+              </div>
+              <div class="feat">
+                <p class="k">Совместимость с интерфейсами</p>
+                <p class="d">Рассчитано на профессиональные интерфейсы. Замените этот блок вашим реальным списком поддерживаемых VCI.</p>
+              </div>
+            </div>
+
+            <div class="brands">
+              <span class="badge-car">VW</span>
+              <span class="badge-car">Audi</span>
+              <span class="badge-car">Skoda</span>
+              <span class="badge-car">SEAT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="sec-head">
+        <div>
+          <h2>Полный программный комплект VAG ODIS</h2>
+          <p>Структура одной страницы как на ваших скриншотах: два модуля, блок интерфейсов, требования, решение проблем, FAQ и CTA.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <div class="tag">ODIS Service</div>
+          <h3>Диагностика и сервисные процедуры</h3>
+          <p class="muted">Замените метку версии и краткое описание.</p>
+          <ul class="ul">
+            <li>Полная диагностика систем (все ЭБУ)</li>
+            <li>Управляемый поиск неисправностей</li>
+            <li>Сервисные функции и сброс ТО</li>
+            <li>Live Data и измеряемые параметры</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <div class="tag">ODIS Engineering</div>
+          <h3>Программирование и кодирование</h3>
+          <p class="muted">Замените метку версии и краткое описание.</p>
+          <ul class="ul">
+            <li>Программирование и прошивка ЭБУ</li>
+            <li>Расширенное кодирование и Long Coding</li>
+            <li>Активация скрытых функций (где применимо)</li>
+            <li>Функции модулей DSG/S-Tronic</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="hardware" id="hardware">
+      <div class="sec-head">
+        <div>
+          <h2>Совместимое оборудование</h2>
+          <p>Сделайте этот блок соответствующим тому, что вы реально продаёте. Это SEO-важная часть, как на ваших скриншотах.</p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="box">
+          <div class="hw-ico">VAS</div>
+          <h3>VAS 6154</h3>
+          <p class="muted">Оригинальный интерфейс или китайский</p>
+          <div class="hw-note">Рекомендуется</div>
+        </div>
+        <div class="box">
+          <div class="hw-ico">SCAN</div>
+          <h3>VNCI или VXDIAG</h3>
+          <p class="muted">Профессиональный интерфейс</p>
+          <div class="hw-note">Популярный выбор</div>
+        </div>
+        <div class="box">
+          <div class="hw-ico">5054</div>
+          <h3>VAS 5054A</h3>
+          <p class="muted">Устаревший интерфейс для ODIS S 7 и E 12</p>
+          <div class="hw-note">Ограниченно / устарело</div>
+        </div>
+        <div class="box">
+          <div class="hw-ico">J2534</div>
+          <h3>PassThru J2534</h3>
+          <p class="muted">Универсальный интерфейс</p>
+          <div class="hw-note">Базовая поддержка</div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="alert bad">
+        <div class="ico">!</div>
+        <div>
+          <h3>Важное примечание по совместимости</h3>
+          <p>Замените этот текст вашим реальным заявлением о совместимости для дешёвых ELM327 / старых интерфейсов и конкретных версий ODIS.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec" id="specs">
+      <div class="sec-head">
+        <div>
+          <h2>Технические характеристики и требования</h2>
+          <p>Держите этот блок согласованным с вашими правилами продукта. Позже можно автоматически сгенерировать UA/EN варианты.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="box">
+          <h3>Операционная система</h3>
+          <ul class="ul">
+            <li>Windows 10 / 11 (64-bit)</li>
+            <li>Требуются права администратора</li>
+            <li>Замените “Home не поддерживается” и другие правила при необходимости</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Требования к оборудованию</h3>
+          <ul class="ul">
+            <li>USB 3.0 порт для диагностического интерфейса</li>
+            <li>SSD настоятельно рекомендуется</li>
+            <li>Добавьте правила CPU/RAM, если хотите их показывать</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Сеть и безопасность</h3>
+          <ul class="ul">
+            <li>Исключения в брандмауэре для приложений ODIS</li>
+            <li>Исключения в антивирусе для папки установки</li>
+            <li>Замените блок в зависимости от модели Online/Offline</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:14px" class="grid-2">
+        <div class="box">
+          <h3>Режимы подключения</h3>
+          <p class="muted">Блок объяснения Online vs Offline как на скриншоте.</p>
+          <ul class="ul">
+            <li>Online: подключение к серверу в реальном времени для отдельных функций</li>
+            <li>Offline: локальная база для автономной работы</li>
+            <li>Замените вашим точным позиционированием и формулировками</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Практические заметки</h3>
+          <p class="muted">Разместите здесь то, что снижает нагрузку на поддержку.</p>
+          <ul class="ul">
+            <li>Установка драйверов и определение интерфейса</li>
+            <li>Типовые причины вылетов и зависаний</li>
+            <li>Где искать логи</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="sec-head">
+        <div>
+          <h2>Критические меры безопасности</h2>
+          <p>Три цветные карточки как на скриншоте. Позже можно переписать тексты под продукт.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="alert bad">
+          <div class="ico">PWR</div>
+          <div>
+            <h3>Требования к питанию</h3>
+            <p>Во время программирования используйте стабильное питание. Замените точными рекомендациями по зарядному/БП для VAG.</p>
+          </div>
+        </div>
+        <div class="alert warn">
+          <div class="ico">CAR</div>
+          <div>
+            <h3>Подготовка автомобиля</h3>
+            <p>Состояние зажигания, потребители выключены, стабильная среда. Замените вашим чек-листом подготовки.</p>
+          </div>
+        </div>
+        <div class="alert info">
+          <div class="ico">SW</div>
+          <div>
+            <h3>Работа с программой</h3>
+            <p>Закройте лишние приложения, не прерывайте процедуры, делайте резервные копии при необходимости. Добавьте ваши best practices.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coverage">
+      <div class="sec-head">
+        <div>
+          <h2>Покрытие автомобилей VAG</h2>
+          <p>Этот блок важен для конверсии. Желательно добавить “поддерживаемые годы” и перечень систем для каждого бренда.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h3>Volkswagen</h3>
+          <p class="muted">Замените годы и список.</p>
+          <ul class="ul">
+            <li>Двигатель, КПП, ABS, Airbag, Комфорт, Инфотейнмент</li>
+            <li>Спецпокрытие: коммерческий транспорт, EV и т.д.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Audi</h3>
+          <p class="muted">Замените годы и список.</p>
+          <ul class="ul">
+            <li>Полный доступ к ECU, кодирование, управляемые функции</li>
+            <li>Спецпокрытие: virtual cockpit, MMI, ADAS (где применимо)</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Skoda</h3>
+          <p class="muted">Замените годы и список.</p>
+          <ul class="ul">
+            <li>Диагностика, кодирование, адаптации</li>
+            <li>Сервисные функции и управляемые процедуры</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>SEAT</h3>
+          <p class="muted">Замените годы и список.</p>
+          <ul class="ul">
+            <li>Диагностика и сервисные сценарии</li>
+            <li>Программирование и кодирование модулей (где применимо)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="issues">
+      <div class="sec-head">
+        <div>
+          <h2>Частые проблемы и решения</h2>
+          <p>Блок как на ваших скриншотах: практические случаи. Снижает стоимость поддержки и усиливает SEO.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="issue">
+          <div class="top">
+            <h3>ODIS не запускается или вылетает</h3>
+            <span class="chip">Очень часто</span>
+          </div>
+          <ul class="ul">
+            <li>Запуск от имени администратора</li>
+            <li>Добавьте исключения в антивирус</li>
+            <li>Проверьте настройки совместимости Windows</li>
+            <li>Установите требуемые компоненты (уточните список)</li>
+          </ul>
+        </div>
+
+        <div class="issue">
+          <div class="top">
+            <h3>Интерфейс не определяется</h3>
+            <span class="chip">Часто</span>
+          </div>
+          <ul class="ul">
+            <li>Установите правильные драйверы</li>
+            <li>Попробуйте другой USB-порт/кабель</li>
+            <li>Проверьте совместимость интерфейса с версией</li>
+            <li>Проверьте ошибки в Диспетчере устройств</li>
+          </ul>
+        </div>
+
+        <div class="issue">
+          <div class="top">
+            <h3>Проблемы с онлайн-подключением</h3>
+            <span class="chip">Часто</span>
+          </div>
+          <ul class="ul">
+            <li>Проверьте стабильность сети</li>
+            <li>Исключения в брандмауэре для ODIS</li>
+            <li>Совместимость VPN (при необходимости)</li>
+            <li>Обновите до версии, совместимой с серверным режимом</li>
+          </ul>
+        </div>
+
+        <div class="issue">
+          <div class="top">
+            <h3>Программирование/кодирование прервано</h3>
+            <span class="chip">Иногда</span>
+          </div>
+          <ul class="ul">
+            <li>Не паникуйте, обеспечьте стабильное питание</li>
+            <li>Повторите управляемую процедуру / recovery mode</li>
+            <li>Проверьте стабильность связи</li>
+            <li>Добавьте ваши реальные шаги восстановления</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head">
+        <div>
+          <h2>Часто задаваемые вопросы</h2>
+          <p>FAQ в виде аккордеона как на скриншоте.</p>
+        </div>
+      </div>
+
+      <div class="faq">
+        <div class="q">
+          <button type="button">
+            <span>Работает ли VAG ODIS с дешёвыми адаптерами ELM327?</span>
+            <span class="chev">+</span>
+          </button>
+          <div class="a">Нет, стандартный ODIS не поддерживает универсальные ELM327, так как они не имеют необходимых протоколов для полноценной дилерской диагностики. Для стабильной работы используйте совместимый интерфейс, например VAS 6154 или качественный J2534 Pass-Thru.</div>
+        </div>
+
+        <div class="q">
+          <button type="button">
+            <span>Можно ли программировать модули DSG/S-Tronic в ODIS Engineering?</span>
+            <span class="chev">+</span>
+          </button>
+          <div class="a">Да, ODIS Engineering позволяет выполнять программирование DSG/S-Tronic, включая прошивку (SW-обновления) и базовые адаптации/настройки. Важно иметь корректную версию ODIS-E и соответствующие Flash data (.frf/.odx) файлы для вашего модуля трансмиссии.</div>
+        </div>
+
+        <div class="q">
+          <button type="button">
+            <span>Какие актуальные версии ODIS?</span>
+            <span class="chev">+</span>
+          </button>
+          <div class="a">По состоянию на начало 2026 года стабильными релизами считаются ODIS Service 26.1.x и ODIS Engineering 20.1.x. Эти версии оптимизированы под Windows 11 и обеспечивают диагностическую поддержку новых платформ VAG, включая электрические и гибридные.</div>
+        </div>
+
+        <div class="q">
+          <button type="button">
+            <span>В чём разница между Online (GeKo) и Offline режимами?</span>
+            <span class="chev">+</span>
+          </button>
+          <div class="a">Online (GeKo) режим требует лицензированного подключения к серверам VAG для задач с ограничениями безопасности: component protection, привязка ключей, онлайн-прошивка и т.д. Offline режим используется для обычной диагностики, базовых настроек и ручной прошивки (в ODIS-E) с локальными файлами без официальной подписки.</div>
+        </div>
+
+        <div class="q">
+          <button type="button">
+            <span>Можно ли запускать ODIS в виртуальной машине (VMware/VirtualBox)?</span>
+            <span class="chev">+</span>
+          </button>
+          <div class="a">Запуск возможен, но ODIS-S 7.2.1 и ODIS-E 12.2 — последние стабильные версии, которые обычно работают надёжно в VM. Новые релизы имеют усиленную защиту от виртуализации, из-за чего в VMware/VirtualBox они часто работают некорректно или не запускаются.</div>
+        </div>
+      </div>
+
+      <div class="q">
+        <button type="button">
+          <span>Какие топ-10 распространённых ошибок ODIS и как их устранить?</span>
+          <span class="chev">+</span>
+        </button>
+        <div class="a">Самые частые ошибки ODIS включают ODS4009E (ошибка подключения к инфраструктуре), ODS2522E (истёк срок лицензии) и ODS4010E (интерфейс не найден) — обычно это решается проверкой сети или драйверов. Многие другие коды (например ODS9006E) исправляются корректной настройкой оборудования “EDIC” и действительными сертификатами для ODIS-S 7.2.1 или ODIS-E 12.2. Новые релизы имеют усиленную защиту от виртуализации, что часто мешает работе в VMware или VirtualBox.</div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="cta">
+        <div>
+          <h2>Готовы получить профессиональный доступ к VAG?</h2>
+          <p>Наша команда выполняет профессиональную удалённую установку и настройку через TeamViewer, чтобы ваше ПО ODIS было идеально сконфигурировано и готово к работе. Мы гарантируем стабильную настройку ODIS Service и Engineering, используя только проверенные файлы и драйверы, чтобы исключить ошибки и конфликты оборудования.
+
+Подготовьте профессиональную диагностическую систему уже сейчас — закажите удалённую настройку сегодня, без головной боли с установкой.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" href="https://vc.motorstate.com.ua" target="_blank" rel="noopener">Перейти на MotorState</a>
+        </div>
+      </div>
+
+      <footer>
+        <div class="foot">
+          <div>
+            <div class="brand" style="padding:0">
+              <div class="logo">V</div>
+              <div class="brand-txt">
+                <div class="name">VAG ODIS</div>
+              </div>
+            </div>
+            <div style="margin-top:10px; color: var(--muted); line-height:1.6;">
+              Устанавливаем актуальные версии ODIS, калибровочные файлы VAG Flashdaten и помогаем с VAG online.
+            </div>
+          </div>
+
+          <div>
+            <h4>Быстрая навигация</h4>
+            <a href="#features">Возможности</a>
+            <a href="#specs">Технические требования</a>
+            <a href="#issues">Частые проблемы</a>
+            <a href="#faq">FAQ</a>
+          </div>
+
+          <div>
+            <h4>Ссылки</h4>
+            <a href="https://vc.motorstate.com.ua" target="_blank" rel="noopener">MotorState</a>
+            <a href="#top">Наверх</a>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll(".q button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".q");
+        const open = item.classList.contains("open");
+        document.querySelectorAll(".q").forEach(q => q.classList.remove("open"));
+        if(!open) item.classList.add("open");
+      });
+    });
+
+    // Language pills (demo only)
+    const pills = document.querySelectorAll(".pill");
+    pills.forEach(p => p.addEventListener("click", () => {
+      pills.forEach(x => x.classList.remove("active"));
+      p.classList.add("active");
+    }));
+  </script>
+</body>
+</html>
